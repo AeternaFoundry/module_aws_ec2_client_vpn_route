@@ -6,5 +6,13 @@ resource "aws_ec2_client_vpn_route" "ec2_client_vpn_routes" {
   description            = each.value.description
   region                 = each.value.region
   target_vpc_subnet_id   = each.value.target_vpc_subnet_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
